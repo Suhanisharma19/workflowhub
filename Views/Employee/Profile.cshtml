@@ -1,0 +1,66 @@
+@model MyMvcApp.Models.Employee
+
+@{
+    ViewData["Title"] = "Employee Profile";
+}
+
+<div class="container">
+    <h2>Employee Profile</h2>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Personal Information</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">First Name</dt>
+                        <dd class="col-sm-8">@Model.FirstName</dd>
+                        
+                        <dt class="col-sm-4">Last Name</dt>
+                        <dd class="col-sm-8">@Model.LastName</dd>
+                        
+                        <dt class="col-sm-4">Full Name</dt>
+                        <dd class="col-sm-8">@Model.Name</dd>
+                        
+                        <dt class="col-sm-4">Email</dt>
+                        <dd class="col-sm-8">@Model.Email</dd>
+                        
+                        <dt class="col-sm-4">Department</dt>
+                        <dd class="col-sm-8">@Model.Department</dd>
+                        
+                        <dt class="col-sm-4">Date of Joining</dt>
+                        <dd class="col-sm-8">@Model.DateOfJoining.ToString("yyyy-MM-dd")</dd>
+                        
+                        <dt class="col-sm-4">Status</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactive</span>
+                            }
+                        </dd>
+                    </dl>
+                    
+                    <a asp-action="EditProfile" class="btn btn-primary">Edit Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Account Information</h5>
+                </div>
+                <div class="card-body">
+                    <p>For security reasons, password management is handled separately.</p>
+                    <a asp-area="Identity" asp-page="/Account/Manage/Index" class="btn btn-info">Manage Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

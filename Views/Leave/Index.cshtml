@@ -1,0 +1,49 @@
+@model IEnumerable<MyMvcApp.Models.ViewModels.LeaveViewModel>
+
+@{
+    ViewData["Title"] = "My Leaves";
+}
+
+<div class="container">
+    <h2>My Leaves</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    
+    <div class="row mb-3">
+        <div class="col">
+            <a asp-action="Apply" class="btn btn-primary">Apply for Leave</a>
+            <a asp-action="Status" class="btn btn-secondary">View Status</a>
+        </div>
+    </div>
+    
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Duration (Days)</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Applied Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.StartDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                    <td>@item.Duration</td>
+                    <td>@item.Reason</td>
+                    <td>@item.Status</td>
+                    <td>@item.AppliedDate.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

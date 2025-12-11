@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Mark Attendance";
+}
+
+<div class="container">
+    <h2>Mark Attendance</h2>
+    
+    <div class="alert alert-info">
+        <p>Click the button below to mark your attendance for today as <strong>Present</strong>.</p>
+        <p>Note: You can only mark attendance once per day.</p>
+    </div>
+    
+    <form asp-action="Mark" method="post">
+        <input type="hidden" name="date" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+        
+        <div class="form-group">
+            <button type="submit" class="btn btn-success btn-lg">
+                <i class="fas fa-check-circle"></i> Mark Attendance as Present
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">Back to Attendance</a>
+        </div>
+    </form>
+</div>

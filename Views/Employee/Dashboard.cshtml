@@ -1,0 +1,116 @@
+@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+<div class="container">
+    <h2>Employee Dashboard</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5>Recent Attendance</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentAttendance != null && ((IEnumerable<MyMvcApp.Models.Attendance>)ViewBag.RecentAttendance).Any())
+                    {
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var attendance in (IEnumerable<MyMvcApp.Models.Attendance>)ViewBag.RecentAttendance)
+                                {
+                                    <tr>
+                                        <td>@attendance.Date.ToString("yyyy-MM-dd")</td>
+                                        <td>@attendance.Status</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p>No attendance records found.</p>
+                    }
+                    <a asp-controller="Attendance" asp-action="Index" class="btn btn-primary">View All Attendance</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5>Recent Leave Requests</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentLeaves != null && ((IEnumerable<MyMvcApp.Models.LeaveRequest>)ViewBag.RecentLeaves).Any())
+                    {
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>From Date</th>
+                                    <th>To Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var leave in (IEnumerable<MyMvcApp.Models.LeaveRequest>)ViewBag.RecentLeaves)
+                                {
+                                    <tr>
+                                        <td>@leave.FromDate.ToString("yyyy-MM-dd")</td>
+                                        <td>@leave.ToDate.ToString("yyyy-MM-dd")</td>
+                                        <td>
+                                            @if (leave.Status == "Approved")
+                                            {
+                                                <span class="badge bg-success">@leave.Status</span>
+                                            }
+                                            else if (leave.Status == "Rejected")
+                                            {
+                                                <span class="badge bg-danger">@leave.Status</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning">@leave.Status</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p>No leave requests found.</p>
+                    }
+                    <a asp-controller="Leave" asp-action="Index" class="btn btn-primary">View All Leaves</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <a asp-controller="Attendance" asp-action="Mark" class="btn btn-success">Mark Today's Attendance</a>
+                    <a asp-controller="Leave" asp-action="Apply" class="btn btn-primary">Apply for Leave</a>
+                    <a asp-controller="Employee" asp-action="Profile" class="btn btn-info">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

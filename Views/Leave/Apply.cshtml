@@ -1,0 +1,63 @@
+@model MyMvcApp.Models.ViewModels.ApplyLeaveViewModel
+
+@{
+    ViewData["Title"] = "Apply for Leave";
+}
+
+<div class="container">
+    <h2>Apply for Leave</h2>
+    
+    <form asp-action="Apply" method="post">
+        <div class="form-group">
+            <label asp-for="StartDate" class="control-label"></label>
+            <input asp-for="StartDate" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="EndDate" class="control-label"></label>
+            <input asp-for="EndDate" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            <span asp-validation-for="EndDate" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="Reason" class="control-label"></label>
+            <textarea asp-for="Reason" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Reason" class="text-danger"></span>
+        </div>
+        
+        <div class="form-group mt-3">
+            <input type="submit" value="Submit Application" class="btn btn-primary" />
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        // Client-side validation to prevent selecting past dates
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            const startDateInput = document.getElementById('StartDate');
+            const endDateInput = document.getElementById('EndDate');
+            
+            if (startDateInput) {
+                startDateInput.setAttribute('min', today);
+            }
+            
+            if (endDateInput) {
+                endDateInput.setAttribute('min', today);
+            }
+            
+            // Ensure end date is not before start date
+            if (startDateInput && endDateInput) {
+                startDateInput.addEventListener('change', function() {
+                    if (startDateInput.value) {
+                        endDateInput.setAttribute('min', startDateInput.value);
+                    }
+                });
+            }
+        });
+    </script>
+}

@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Reports";
+}
+
+<div class="container">
+    <h2>Reports</h2>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Attendance Summary</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.AttendanceSummary != null)
+                    {
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Present</th>
+                                    <th>Absent</th>
+                                    <th>Late</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in ViewBag.AttendanceSummary)
+                                {
+                                    <tr>
+                                        <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                                        <td>@item.Present</td>
+                                        <td>@item.Absent</td>
+                                        <td>@item.Late</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p>No attendance data available.</p>
+                    }
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Leave Summary</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.LeaveSummary != null)
+                    {
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Status</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in ViewBag.LeaveSummary)
+                                {
+                                    <tr>
+                                        <td>@item.Status</td>
+                                        <td>@item.Count</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <p>No leave data available.</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col">
+            <a href="#" class="btn btn-primary">Export Attendance Report</a>
+            <a href="#" class="btn btn-primary">Export Leave Report</a>
+        </div>
+    </div>
+</div>

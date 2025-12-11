@@ -1,0 +1,343 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="form-container login-form">
+                <div class="text-center mb-4">
+                    <h1 class="display-6">Welcome Back</h1>
+                    <p class="text-muted">Sign in to your account to continue</p>
+                </div>
+                
+                <form id="account" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" id="emailInput" />
+                        <label asp-for="Input.Email" class="form-label">
+                            <i class="fas fa-envelope me-2"></i>Email
+                        </label>
+                        <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        <div id="emailFeedback" class="feedback-text"></div>
+                    </div>
+                    
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" id="passwordInput" />
+                        <label asp-for="Input.Password" class="form-label">
+                            <i class="fas fa-lock me-2"></i>Password
+                        </label>
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        <div id="passwordFeedback" class="feedback-text"></div>
+                    </div>
+                    
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" asp-for="Input.RememberMe" id="rememberMe" />
+                        <label asp-for="Input.RememberMe" class="form-check-label">
+                            @Html.DisplayNameFor(m => m.Input.RememberMe)
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid mb-3">
+                        <button id="login-submit" type="submit" class="btn btn-primary btn-lg">
+                            <span id="loginText"><i class="fas fa-sign-in-alt me-2"></i>Log in</span>
+                            <span id="loginSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p>
+                            <a id="forgot-password" asp-page="./ForgotPassword" class="text-decoration-none">
+                                <i class="fas fa-question-circle me-1"></i>Forgot your password?
+                            </a>
+                        </p>
+                        <p>
+                            <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="text-decoration-none">
+                                <i class="fas fa-user-plus me-1"></i>Register as a new user
+                            </a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-form {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        border: none;
+        position: relative;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+    }
+    
+    .form-floating > .form-control {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 1rem 1rem 1rem 3rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-floating > .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .form-floating > .form-control.valid {
+        border-color: #28a745;
+        box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+    }
+    
+    .form-floating > .form-control.invalid {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+    }
+    
+    .form-floating > label {
+        padding: 1rem 1rem 1rem 3rem;
+    }
+    
+    .form-check-input:checked {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+    
+    .alert-danger {
+        border-radius: 10px;
+    }
+    
+    .feedback-text {
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+        min-height: 1.25rem;
+    }
+    
+    .valid-feedback {
+        color: #28a745;
+    }
+    
+    .invalid-feedback {
+        color: #dc3545;
+    }
+    
+    .spinner-border {
+        width: 1.25rem;
+        height: 1.25rem;
+        border-width: 0.15em;
+    }
+    
+    .real-time-indicator {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 0.75rem;
+        background: linear-gradient(45deg, #007bff, #00bcd4);
+        color: white;
+        padding: 4px 8px;
+        border-radius: 15px;
+        font-weight: bold;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        animation: pulse 2s infinite;
+    }
+    
+    @@keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(0, 123, 255, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(0, 123, 255, 0); }
+    }
+    
+    .temporary-alert {
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        animation: slideIn 0.3s ease-out;
+    }
+    
+    @@keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add real-time indicator
+            const formContainer = document.querySelector('.login-form');
+            const indicator = document.createElement('div');
+            indicator.className = 'real-time-indicator';
+            indicator.innerHTML = '<i class="fas fa-bolt me-1"></i> REAL-TIME';
+            formContainer.appendChild(indicator);
+            
+            // Get form elements
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const rememberMeCheckbox = document.getElementById('rememberMe');
+            const emailFeedback = document.getElementById('emailFeedback');
+            const passwordFeedback = document.getElementById('passwordFeedback');
+            const loginButton = document.getElementById('login-submit');
+            const loginText = document.getElementById('loginText');
+            const loginSpinner = document.getElementById('loginSpinner');
+            const form = document.getElementById('account');
+            
+            // Real-time email validation
+            emailInput.addEventListener('input', function() {
+                const email = this.value.trim();
+                if (email === '') {
+                    emailFeedback.textContent = '';
+                    this.classList.remove('valid', 'invalid');
+                } else if (isValidEmail(email)) {
+                    emailFeedback.textContent = 'Valid email format';
+                    emailFeedback.className = 'feedback-text valid-feedback';
+                    this.classList.remove('invalid');
+                    this.classList.add('valid');
+                } else {
+                    emailFeedback.textContent = 'Please enter a valid email address';
+                    emailFeedback.className = 'feedback-text invalid-feedback';
+                    this.classList.remove('valid');
+                    this.classList.add('invalid');
+                }
+            });
+            
+            // Real-time password validation
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                if (password === '') {
+                    passwordFeedback.textContent = '';
+                    this.classList.remove('valid', 'invalid');
+                } else if (password.length >= 6) {
+                    passwordFeedback.textContent = 'Password strength: Good';
+                    passwordFeedback.className = 'feedback-text valid-feedback';
+                    this.classList.remove('invalid');
+                    this.classList.add('valid');
+                } else {
+                    passwordFeedback.textContent = 'Password should be at least 6 characters';
+                    passwordFeedback.className = 'feedback-text invalid-feedback';
+                    this.classList.remove('valid');
+                    this.classList.add('invalid');
+                }
+            });
+            
+            // Form submission with real-time AJAX feedback
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form before submission
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                
+                if (!email || !isValidEmail(email)) {
+                    showTemporaryMessage('Please enter a valid email address.', 'error');
+                    return;
+                }
+                
+                if (!password || password.length < 6) {
+                    showTemporaryMessage('Please enter a valid password (at least 6 characters).', 'error');
+                    return;
+                }
+                
+                // Show loading state
+                loginText.classList.add('d-none');
+                loginSpinner.classList.remove('d-none');
+                loginButton.disabled = true;
+                
+                // Collect form data
+                const loginData = {
+                    email: email,
+                    password: password,
+                    rememberMe: rememberMeCheckbox.checked
+                };
+                
+                // Perform real-time login via AJAX
+                performRealTimeLogin(loginData)
+                    .then(result => {
+                        if (result.success) {
+                            // Show success message
+                            showTemporaryMessage('Login successful! Redirecting...', 'success');
+                            
+                            // Redirect after delay
+                            setTimeout(() => {
+                                window.location.href = result.redirectUrl || '/';
+                            }, 1500);
+                        } else {
+                            // Show error message
+                            showTemporaryMessage(result.message || 'Invalid login attempt.', 'error');
+                            
+                            // Reset button
+                            loginText.classList.remove('d-none');
+                            loginSpinner.classList.add('d-none');
+                            loginButton.disabled = false;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Login error:', error);
+                        showTemporaryMessage('An error occurred. Please try again.', 'error');
+                        
+                        // Reset button
+                        loginText.classList.remove('d-none');
+                        loginSpinner.classList.add('d-none');
+                        loginButton.disabled = false;
+                    });
+            });
+            
+            // Helper functions
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function performRealTimeLogin(loginData) {
+                return fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(loginData)
+                })
+                .then(response => response.json())
+                .catch(error => {
+                    console.error('Network error:', error);
+                    throw new Error('Network error occurred');
+                });
+            }
+            
+            function showTemporaryMessage(message, type) {
+                // Remove any existing alerts
+                const existingAlert = document.querySelector('.temporary-alert');
+                if (existingAlert) {
+                    existingAlert.remove();
+                }
+                
+                // Create new alert
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show temporary-alert`;
+                alertDiv.role = 'alert';
+                alertDiv.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                `;
+                
+                // Insert at the top of the form
+                form.insertBefore(alertDiv, form.firstChild);
+                
+                // Auto-remove after 5 seconds (except for errors)
+                if (type !== 'error') {
+                    setTimeout(() => {
+                        if (alertDiv.parentNode) {
+                            alertDiv.remove();
+                        }
+                    }, 5000);
+                }
+            }
+        });
+    </script>
+}
